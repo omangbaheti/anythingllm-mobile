@@ -1125,6 +1125,7 @@
       "localai": "Führen Sie LLMs lokal auf Ihrem eigenen Computer aus.",
       "lemonade": "Führen Sie LLMs auf AMD-Hardware mit Lemonade Server aus.",
       "llmman": "Führen Sie LLMs lokal mit llmman aus.",
+      "opencode_go": null,
       "generic_openai": "Verbinden Sie sich mit jedem OpenAI-kompatiblen Service über eine benutzerdefinierte Konfiguration"
     },
     "experimental": "Experimentell",

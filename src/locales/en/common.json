@@ -1125,6 +1125,7 @@
       "localai": "Run LLMs locally on your own machine.",
       "lemonade": "Run LLMs on AMD hardware with Lemonade Server.",
       "llmman": "Run LLMs locally using llmman.",
+      "opencode_go": "Access curated open coding models with your OpenCode Go subscription.",
       "generic_openai": "Connect to any OpenAi-compatible service via a custom configuration"
     },
     "experimental": "Experimental",

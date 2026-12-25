@@ -6,7 +6,7 @@ import uiStore from "@/store/UIStore";
 import ProviderSelection from "@/components/LLMSelection/ProviderSelection";
 import Telemetry from "@/utils/Telemetry";
 import type { SelectionModeProps } from "../index";
-import { findProviderDefinition, validateProviderConfig, type ProviderConfig } from "@/utils/llmproviders";
+import { defaultConfigForProvider, findProviderDefinition, validateProviderConfig, type ProviderConfig } from "@/utils/llmproviders";
 import { useTranslation } from "react-i18next";
 
 import LMStudioOptions from "@/screens/UserSettings/AdvancedModelPreferences/providers/LMStudioOptions";
@@ -20,7 +20,7 @@ const DEFAULT_PROVIDER = 'ollama';
  * Comes from `AVAILABLE_LLM_PROVIDERS` so onboarding and UserSettings > AdvancedModelPreferences agree.
  */
 function defaultConfigFor(provider: string): ProviderConfig {
-  return { ...(findProviderDefinition(provider)?.defaultConfig ?? {}) };
+  return defaultConfigForProvider(provider);
 }
 
 /**

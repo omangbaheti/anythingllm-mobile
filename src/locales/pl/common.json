@@ -1209,6 +1209,7 @@
       "localai": "Uruchamiaj LLM lokalnie na swojej maszynie.",
       "lemonade": "Uruchamiaj LLM na sprzęcie AMD za pomocą serwera Lemonade.",
       "llmman": "Uruchamiaj LLM lokalnie za pomocą llmman.",
+      "opencode_go": null,
       "generic_openai": "Połącz się z dowolną usługą kompatybilną z OpenAi poprzez konfigurację niestandardową"
     },
     "experimental": "Eksperymentalne",

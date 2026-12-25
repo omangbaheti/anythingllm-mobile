@@ -1125,6 +1125,7 @@
       "localai": "अपनी मशीन पर स्थानीय रूप से LLMs चलाएँ।",
       "lemonade": "Lemonade Server के साथ AMD हार्डवेयर पर LLMs चलाएँ।",
       "llmman": "llmman का उपयोग करके स्थानीय रूप से LLMs चलाएँ।",
+      "opencode_go": null,
       "generic_openai": "कस्टम कॉन्फ़िगरेशन के माध्यम से किसी भी OpenAi-संगत सेवा से कनेक्ट करें"
     },
     "experimental": "प्रायोगिक",

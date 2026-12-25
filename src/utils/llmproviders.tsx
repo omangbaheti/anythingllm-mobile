@@ -1,5 +1,6 @@
 import i18n, { tKey } from '@/i18n';
-import { parseCustomHeadersStrict } from '@/utils/customHeaders';
+import { formatCustomHeaders, parseCustomHeadersStrict } from '@/utils/customHeaders';
+import { OPENCODE_GO_BASE_URL, createOpenCodeGoDefaultHeaders } from '@/utils/AiProviders/OpenCodeGoProvider/defaults';
 
 export type ProviderConfig = {
   apiKey?: string;
@@ -38,6 +39,8 @@ export type LLMProviderDefinition = {
   };
   /** Config saved when the provider is first selected. */
   defaultConfig: ProviderConfig;
+  /** Optional factory when defaultConfig contains generated values (e.g. a fresh session ID). */
+  createDefaultConfig?: () => ProviderConfig;
   /** Hint shown in the base URL input for self-hosted providers. */
   baseUrlPlaceholder?: string;
   /** Hint shown in the manual model input when models cannot be listed. */
@@ -248,6 +251,23 @@ export const AVAILABLE_LLM_PROVIDERS: LLMProviderDefinition[] = [
     baseUrlPlaceholder: "http://192.168.1.10:17434",
   },
   {
+    name: "OpenCode Go",
+    value: "opencode-go",
+    category: "cloud",
+    logo: require('@/assets/llmprovider/opencode.png'),
+    description: tKey('providers.descriptions.opencode_go'),
+    fields: { apiKey: 'required', baseUrl: true, customHeaders: true },
+    defaultConfig: { apiKey: '', baseUrl: OPENCODE_GO_BASE_URL, model: '' },
+    createDefaultConfig: () => ({
+      apiKey: '',
+      baseUrl: OPENCODE_GO_BASE_URL,
+      model: '',
+      customHeaders: formatCustomHeaders(createOpenCodeGoDefaultHeaders()),
+    }),
+    baseUrlPlaceholder: OPENCODE_GO_BASE_URL,
+    modelPlaceholder: "kimi-k3",
+  },
+  {
     name: "Generic OpenAI",
     value: "generic-openai",
     category: "cloud",
@@ -303,6 +323,16 @@ export function groupProvidersForPicker(providers: LLMProviderDefinition[] = AVA
 
 export function findProviderDefinition(value: string): LLMProviderDefinition | undefined {
   return AVAILABLE_LLM_PROVIDERS.find((provider) => provider.value === value);
+}
+
+/**
+ * Returns a fresh default config for a provider (generating dynamic defaults such as
+ * OpenCode Go's session ID when applicable).
+ */
+export function defaultConfigForProvider(value: string): ProviderConfig {
+  const definition = findProviderDefinition(value);
+  if (!definition) return {};
+  return definition.createDefaultConfig ? definition.createDefaultConfig() : { ...definition.defaultConfig };
 }
 
 export function validateCustomHeaders(customHeaders?: string | Record<string, string> | null): string | null {

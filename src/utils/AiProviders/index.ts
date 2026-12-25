@@ -17,6 +17,7 @@ import LocalAIProvider from "./LocalAIProvider";
 import MiniMaxProvider from "./MiniMaxProvider";
 import MoonshotProvider from "./MoonshotProvider";
 import NovitaProvider from "./NovitaProvider";
+import OpenCodeGoProvider from "./OpenCodeGoProvider";
 import TogetherAIProvider from "./TogetherAIProvider";
 import XAIProvider from "./XAIProvider";
 
@@ -39,6 +40,7 @@ export type LLMProvider = OpenAICompatible |
   MiniMaxProvider |
   MoonshotProvider |
   NovitaProvider |
+  OpenCodeGoProvider |
   TogetherAIProvider |
   XAIProvider;
 
@@ -84,6 +86,11 @@ function getLLM(provider: string, config: { [key: string]: any } = {}): LLMProvi
     case 'generic-openai':
       return new OpenAICompatible({
         provider: 'generic-openai',
+        config: { ...selfHosted, customHeaders: config.customHeaders },
+      });
+    case 'opencode-go':
+      return new OpenCodeGoProvider({
+        provider: 'opencode-go',
         config: { ...selfHosted, customHeaders: config.customHeaders },
       });
     case 'litellm':

@@ -1083,6 +1083,7 @@
       "localai": "자신의 머신에서 로컬로 LLM을 실행합니다.",
       "lemonade": "Lemonade Server로 AMD 하드웨어에서 LLM을 실행하세요.",
       "llmman": "llmman을 사용하여 로컬로 LLM을 실행합니다.",
+      "opencode_go": null,
       "generic_openai": "사용자 정의 구성을 통해 OpenAI 호환 서비스에 연결"
     },
     "experimental": "실험적",

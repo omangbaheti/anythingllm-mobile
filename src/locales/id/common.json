@@ -1083,6 +1083,7 @@
       "localai": "Jalankan LLM secara lokal di mesin Anda sendiri.",
       "lemonade": "Jalankan LLM pada perangkat keras AMD dengan Lemonade Server.",
       "llmman": "Jalankan LLM secara lokal menggunakan llmman.",
+      "opencode_go": null,
       "generic_openai": "Terhubung ke layanan kompatibel OpenAI apa pun melalui konfigurasi kustom"
     },
     "experimental": "Eksperimental",

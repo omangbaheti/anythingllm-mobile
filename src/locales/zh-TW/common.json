@@ -1083,6 +1083,7 @@
       "localai": "在您自己的機器上本機執行 LLM。",
       "lemonade": "使用 Lemonade Server 在 AMD 硬體上執行 LLM。",
       "llmman": "使用 llmman 本機執行 LLM。",
+      "opencode_go": null,
       "generic_openai": "透過自訂設定連線到任何 OpenAi 相容服務"
     },
     "experimental": "實驗性",

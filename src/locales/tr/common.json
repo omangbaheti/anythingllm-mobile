@@ -1125,6 +1125,7 @@
       "localai": "Yerel makinenizde LLM'leri çalıştırın.",
       "lemonade": "AMD donanım üzerinde LLM'leri Lemonade Sunucusu ile çalıştırın.",
       "llmman": "Yerel olarak LLM'leri çalıştırmak için llmman'ı kullanın.",
+      "opencode_go": null,
       "generic_openai": "Özel bir yapılandırma ile herhangi bir OpenAI uyumlu hizmete bağlanın"
     },
     "experimental": "Deneysel",

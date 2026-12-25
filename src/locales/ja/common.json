@@ -1083,6 +1083,7 @@
       "localai": "ローカルマシンでLLMをローカルで実行します。",
       "lemonade": "Lemonade Serverを使用してAMDハードウェアでLLMを実行します。",
       "llmman": "llmmanを使用してローカルでLLMを実行します。",
+      "opencode_go": null,
       "generic_openai": "カスタム構成を使用してOpenAi互換サービスに接続します"
     },
     "experimental": "試験運用",

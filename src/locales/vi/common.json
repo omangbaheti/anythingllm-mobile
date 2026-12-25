@@ -1083,6 +1083,7 @@
       "localai": "Chạy LLM cục bộ trên máy của bạn.",
       "lemonade": "Chạy LLM trên phần cứng AMD với Lemonade Server.",
       "llmman": "Chạy LLM cục bộ bằng cách sử dụng llmman.",
+      "opencode_go": null,
       "generic_openai": "Kết nối với bất kỳ dịch vụ tương thích OpenAI nào thông qua cấu hình tùy chỉnh"
     },
     "experimental": "Thử nghiệm",

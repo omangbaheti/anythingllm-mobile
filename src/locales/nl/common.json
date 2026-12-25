@@ -1125,6 +1125,7 @@
       "localai": "Voer LLM's lokaal uit op je eigen machine.",
       "lemonade": "Voer LLM's op AMD-hardware uit met Lemonade Server.",
       "llmman": "Voer LLM's lokaal uit met llmman.",
+      "opencode_go": null,
       "generic_openai": "Verbind met elke OpenAI-compatibele service via een aangepaste configuratie"
     },
     "experimental": "Experimenteel",

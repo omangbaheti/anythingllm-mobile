@@ -151,6 +151,7 @@ Basically imagine Openclaw or Heremes agent, but fully on-device first, with all
 | Moonshot AI | Cloud |
 | Novita AI | Cloud |
 | OpenAI | Cloud |
+| OpenCode Go | Cloud |
 | OpenRouter | Cloud |
 | Together AI | Cloud |
 | xAI | Cloud |

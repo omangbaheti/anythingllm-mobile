@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import uiStore from '@/store/UIStore';
 import useLLMPreference from '@/hooks/useLLMPreference';
 import useProviderConfigCache from '@/hooks/useProviderConfigCache';
-import { findProviderDefinition, validateProviderConnection, type ProviderConfig } from '@/utils/llmproviders';
+import { defaultConfigForProvider, validateProviderConnection, type ProviderConfig } from '@/utils/llmproviders';
 
 const NATIVE_CONFIG_KEY = 'native_config_cache' as const;
 
@@ -40,7 +40,7 @@ export default function useProviderSwitcher() {
     let next: ProviderConfig;
     if (config) next = config;
     else if (provider === 'native') next = await uiStore.getFromStorage<ProviderConfig>(NATIVE_CONFIG_KEY, {});
-    else next = (await restore(provider)) ?? { ...(findProviderDefinition(provider)?.defaultConfig ?? {}) };
+    else next = (await restore(provider)) ?? defaultConfigForProvider(provider);
 
     await updateLLMPreference(provider, next);
     if (config && provider !== 'native') await save(provider, next);

@@ -13,6 +13,7 @@ import chatgptAuth from '@/utils/chatgpt/auth';
 import usePalette, { useIsLightMode } from '@/hooks/usePalette';
 import {
   baseUrlCandidates,
+  defaultConfigForProvider,
   findProviderDefinition,
   providerDisplayName,
   validateCustomHeaders,
@@ -87,7 +88,7 @@ export default function ProviderConnectForm({
       const saved = provider === llmPreferences.provider ? llmPreferences.config : await restore(provider);
       // OAuth sessions live in the keychain - a saved account whose session has since ended does not count.
       const account = definition?.fields.oauth === 'chatgpt' ? { account: (await chatgptAuth.getAccount())?.email ?? '' } : {};
-      setConfig({ ...(definition?.defaultConfig ?? {}), ...(saved ?? {}), ...account });
+      setConfig({ ...defaultConfigForProvider(provider), ...(saved ?? {}), ...account });
     })();
   }, [provider]);
 
