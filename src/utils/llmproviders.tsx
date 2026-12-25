@@ -1,4 +1,5 @@
 import i18n, { tKey } from '@/i18n';
+import { parseCustomHeadersStrict } from '@/utils/customHeaders';
 
 export type ProviderConfig = {
   apiKey?: string;
@@ -7,6 +8,8 @@ export type ProviderConfig = {
   region?: string;
   /** Signed-in account (email) for OAuth providers. The tokens themselves live in the keychain. */
   account?: string;
+  /** Optional raw JSON object string of custom HTTP headers attached to every request. */
+  customHeaders?: string;
 };
 
 export type LLMProviderDefinition = {
@@ -24,12 +27,14 @@ export type LLMProviderDefinition = {
    * - `baseUrl`: `true` when the user must supply the server URL (self-hosted)
    * - `region`: `true` for AWS Bedrock
    * - `oauth`: the provider is connected by signing in instead of an API key (`config.account`)
+   * - `customHeaders`: `true` when the user can attach arbitrary HTTP headers (JSON object)
    */
   fields: {
     apiKey: 'required' | 'optional' | false;
     baseUrl: boolean;
     region?: boolean;
     oauth?: 'chatgpt';
+    customHeaders?: boolean;
   };
   /** Config saved when the provider is first selected. */
   defaultConfig: ProviderConfig;
@@ -248,8 +253,8 @@ export const AVAILABLE_LLM_PROVIDERS: LLMProviderDefinition[] = [
     category: "cloud",
     logo: require('@/assets/llmprovider/generic-openai.png'),
     description: tKey('providers.descriptions.generic_openai'),
-    fields: { apiKey: 'optional', baseUrl: true },
-    defaultConfig: { apiKey: '', baseUrl: '', model: '' },
+    fields: { apiKey: 'optional', baseUrl: true, customHeaders: true },
+    defaultConfig: { apiKey: '', baseUrl: '', model: '', customHeaders: '' },
     baseUrlPlaceholder: "https://api.openai.com/v1",
   },
 ];
@@ -300,6 +305,21 @@ export function findProviderDefinition(value: string): LLMProviderDefinition | u
   return AVAILABLE_LLM_PROVIDERS.find((provider) => provider.value === value);
 }
 
+export function validateCustomHeaders(customHeaders?: string | Record<string, string> | null): string | null {
+  const result = parseCustomHeadersStrict(customHeaders);
+  if (result.ok) return null;
+  switch (result.error) {
+    case 'invalid_json':
+      return i18n.t('providers.validation.custom_headers_invalid_json');
+    case 'not_object':
+      return i18n.t('providers.validation.custom_headers_not_object');
+    case 'invalid_name':
+      return i18n.t('providers.validation.custom_headers_invalid_name');
+    case 'invalid_value':
+      return i18n.t('providers.validation.custom_headers_invalid_value');
+  }
+}
+
 export function providerDisplayName(value: string): string {
   if (value === 'generic-openai') return 'OpenAI (Generic)';
   return findProviderDefinition(value)?.name ?? i18n.t('common.unknown');
@@ -327,6 +347,10 @@ export function validateProviderConnection(provider: string, config: ProviderCon
   if (definition.fields.apiKey === 'required' && !config.apiKey?.trim()) return i18n.t('providers.validation.api_key_required');
   if (definition.fields.baseUrl && !config.baseUrl?.trim()) return i18n.t('providers.validation.base_url_required');
   if (definition.fields.region && !config.region?.trim()) return i18n.t('providers.validation.region_required');
+  if (definition.fields.customHeaders) {
+    const headerError = validateCustomHeaders(config.customHeaders);
+    if (headerError) return headerError;
+  }
   return null;
 }
 

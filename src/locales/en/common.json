@@ -225,6 +225,9 @@
       "choose_region": "Choose your AWS region",
       "search_region": "Search or type a region code",
       "use_region": "Use \"{{region}}\"",
+      "custom_headers": "Custom Headers (JSON)",
+      "custom_headers_placeholder": "{\"X-Custom-Header\": \"value\"}",
+      "custom_headers_hint": "Optional JSON object of HTTP headers attached to every request.",
       "model_selection": "Model Selection",
       "select_model": "Select a model",
       "choose_model": "Choose your model",
@@ -1135,7 +1138,11 @@
       "base_url_required": "Please enter the base URL of your provider.",
       "region_required": "Please select the AWS region of your Bedrock deployment.",
       "model_required": "Please select a model to use.",
-      "sign_in_required": "Please sign in to use this provider."
+      "sign_in_required": "Please sign in to use this provider.",
+      "custom_headers_invalid_json": "Custom headers must be valid JSON.",
+      "custom_headers_not_object": "Custom headers must be a JSON object of header names to string values.",
+      "custom_headers_invalid_name": "Custom headers contain an invalid HTTP header name.",
+      "custom_headers_invalid_value": "Custom header values must be single-line strings."
     },
     "errors": {
       "stream_interrupted": "The response ended before it was complete. Please try again."

@@ -1,5 +1,6 @@
 import BaseOpenAILikeProvider from "../baseOpenAILikeProvider";
 import OpenAILite from "@/utils/openai";
+import { mergeHeaders, parseCustomHeaders } from "@/utils/customHeaders";
 
 export interface OpenAICompatibleConfig {
   provider: string;
@@ -8,6 +9,8 @@ export interface OpenAICompatibleConfig {
     apiKey?: string;
     model?: string;
     isOTypeModel?: boolean;
+    customHeaders?: string | Record<string, string>;
+    defaultHeaders?: Record<string, string>;
   }
 }
 
@@ -42,9 +45,15 @@ class OpenAICompatible extends BaseOpenAILikeProvider {
     this.model = config.model || 'Unknown Model';
     this.connectionProvider = provider;
 
+    const defaultHeaders = mergeHeaders(
+      config.defaultHeaders,
+      parseCustomHeaders(config.customHeaders),
+    );
+
     this.client = new OpenAILite({
       apiKey: this.apiKey,
       baseURL: this.baseURL,
+      ...(Object.keys(defaultHeaders).length > 0 ? { defaultHeaders } : {}),
     });
     this.log(`${this.connectionProvider} initialized with model ${this.model}`);
   }

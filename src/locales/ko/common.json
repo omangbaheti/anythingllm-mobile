@@ -225,6 +225,9 @@
       "choose_region": "AWS 지역을 선택하세요",
       "search_region": "지역 코드 검색 또는 입력",
       "use_region": "\"{{region}}\" 사용",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "모델 선택",
       "select_model": "모델 선택",
       "choose_model": "모델을 선택하세요",
@@ -1093,7 +1096,11 @@
       "base_url_required": "제공자의 기본 URL을 입력하세요.",
       "region_required": "Bedrock 배포의 AWS 지역을 선택하세요.",
       "model_required": "사용할 모델을 선택하세요.",
-      "sign_in_required": "이 공급자를 사용하려면 로그인하세요."
+      "sign_in_required": "이 공급자를 사용하려면 로그인하세요.",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "응답이 완료되기 전에 종료되었습니다. 다시 시도하세요."

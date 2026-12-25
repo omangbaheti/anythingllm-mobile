@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform } from 'react-native';
 import { BottomSheetScrollView, BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { ArrowLeft } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,7 @@ import {
   baseUrlCandidates,
   findProviderDefinition,
   providerDisplayName,
+  validateCustomHeaders,
   validateProviderConnection,
   type ProviderConfig,
 } from '@/utils/llmproviders';
@@ -106,6 +107,7 @@ export default function ProviderConnectForm({
       ...(definition.fields.apiKey !== false ? { apiKey: base.apiKey?.trim() ?? '' } : {}),
       ...(definition.fields.baseUrl ? { baseUrl: base.baseUrl?.trim() ?? '' } : {}),
       ...(definition.fields.region ? { region: base.region?.trim().toLowerCase() ?? '' } : {}),
+      ...(definition.fields.customHeaders ? { customHeaders: base.customHeaders?.trim() ?? '' } : {}),
     };
     const invalid = validateProviderConnection(provider, draft);
     if (invalid) return setError(invalid);
@@ -134,6 +136,7 @@ export default function ProviderConnectForm({
 
   const isConnecting = status === 'connecting';
   const isOAuth = !!definition.fields.oauth;
+  const customHeadersError = definition.fields.customHeaders ? validateCustomHeaders(config.customHeaders) : null;
   // OAuth providers connect through their sign-in button; the Connect button only re-lists models after.
   const showConnectButton = !isOAuth || !!config.account;
   const buttonLabel = status === 'failed' && config.model?.trim()
@@ -207,6 +210,38 @@ export default function ProviderConnectForm({
               placeholderTextColor={placeholderColor}
               style={inputStyle}
             />
+          </Field>
+        )}
+        {definition.fields.customHeaders && (
+          <Field label={t('settings.provider_options.custom_headers')}>
+            <BottomSheetTextInput
+              value={config.customHeaders ?? ''}
+              onChangeText={value => update('customHeaders', value)}
+              autoCapitalize="none"
+              autoCorrect={false}
+              multiline
+              numberOfLines={4}
+              placeholder={t('settings.provider_options.custom_headers_placeholder')}
+              placeholderTextColor={placeholderColor}
+              style={{
+                minHeight: 96,
+                paddingHorizontal: 14,
+                paddingVertical: 12,
+                borderRadius: 8,
+                backgroundColor: palette.surfaceRaised,
+                color: palette.text,
+                textAlignVertical: 'top',
+                fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
+                ...(customHeadersError ? { borderWidth: 1, borderColor: isLight ? '#D92D20' : '#f87171' } : {}),
+              }}
+            />
+            {customHeadersError ? (
+              <Text className="text-[#f87171] light:text-[#D92D20] text-xs">{customHeadersError}</Text>
+            ) : (
+              <Text className="text-[#9F9FA0] light:text-[#6F6F71] text-xs">
+                {t('settings.provider_options.custom_headers_hint')}
+              </Text>
+            )}
           </Field>
         )}
         {status === 'failed' && (

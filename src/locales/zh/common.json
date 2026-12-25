@@ -225,6 +225,9 @@
       "choose_region": "选择您的 AWS 区域",
       "search_region": "搜索或输入区域代码",
       "use_region": "使用\"{{region}}\"",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "模型选择",
       "select_model": "选择一个模型",
       "choose_model": "选择您的模型",
@@ -1093,7 +1096,11 @@
       "base_url_required": "请输入您的提供商的基础 URL。",
       "region_required": "请选择您的 Bedrock 部署的 AWS 区域。",
       "model_required": "请选择要使用的模型。",
-      "sign_in_required": "请登录以使用此提供商。"
+      "sign_in_required": "请登录以使用此提供商。",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "响应在完成前已结束。请重试。"

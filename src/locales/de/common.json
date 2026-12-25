@@ -225,6 +225,9 @@
       "choose_region": "Wählen Sie Ihre AWS-Region",
       "search_region": "Region durchsuchen oder Regionscode eingeben",
       "use_region": "\"{{region}}\" verwenden",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "Modellauswahl",
       "select_model": "Modell auswählen",
       "choose_model": "Wählen Sie Ihr Modell",
@@ -1135,7 +1138,11 @@
       "base_url_required": "Bitte geben Sie die Basis-URL Ihres Anbieters ein.",
       "region_required": "Bitte wählen Sie die AWS-Region Ihrer Bedrock-Bereitstellung.",
       "model_required": "Bitte wählen Sie ein zu verwendendes Modell aus.",
-      "sign_in_required": "Bitte melde dich an, um diesen Anbieter zu nutzen."
+      "sign_in_required": "Bitte melde dich an, um diesen Anbieter zu nutzen.",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "Die Antwort wurde vorzeitig beendet. Bitte versuche es erneut."

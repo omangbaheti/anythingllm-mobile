@@ -1,5 +1,6 @@
 import { getStreamingFetch, readSSEDataLines } from '@/utils/streamingFetch';
 import { safeParseJSON } from '../device';
+import { mergeHeaders } from '../customHeaders';
 
 type IMessage = {
   role: 'system' | 'user' | 'assistant';
@@ -67,12 +68,14 @@ export default class OpenAILite {
    * response instead of their HTML interstitial page. Harmless elsewhere.
    */
   private baseHeaders(): Record<string, string> {
-    return {
-      'Content-Type': 'application/json',
-      'ngrok-skip-browser-warning': 'true',
-      ...(this.apiKey ? { 'Authorization': `Bearer ${this.apiKey}` } : {}),
-      ...this.defaultHeaders,
-    };
+    return mergeHeaders(
+      {
+        'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
+        ...(this.apiKey ? { 'Authorization': `Bearer ${this.apiKey}` } : {}),
+      },
+      this.defaultHeaders,
+    );
   }
 
   /**

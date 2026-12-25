@@ -88,11 +88,13 @@ export default function ExternalProviderSelection({ setMode }: SelectionModeProp
           region={config.region || ''}
           model={config.model || ''}
           account={config.account || ''}
+          customHeaders={config.customHeaders || ''}
           onApiKeyChange={updateProviderSettings}
           onBaseUrlChange={updateProviderSettings}
           onRegionChange={updateProviderSettings}
           onModelChange={updateProviderSettings}
           onAccountChange={updateProviderSettings}
+          onCustomHeadersChange={updateProviderSettings}
         />
     }
   };

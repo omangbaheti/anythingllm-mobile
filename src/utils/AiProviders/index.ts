@@ -44,7 +44,7 @@ export type LLMProvider = OpenAICompatible |
 
 /**
  * Builds the LLM provider for a saved preference.
- * `config` is the object persisted in `llmPreference` storage: `{ apiKey, baseUrl, model, region }`
+ * `config` is the object persisted in `llmPreference` storage: `{ apiKey, baseUrl, model, region, customHeaders }`
  * (only the keys relevant to the provider are ever set - see `AVAILABLE_LLM_PROVIDERS`).
  */
 function getLLM(provider: string, config: { [key: string]: any } = {}): LLMProvider {
@@ -82,7 +82,10 @@ function getLLM(provider: string, config: { [key: string]: any } = {}): LLMProvi
         config: { apiKey: config.apiKey, region: config.region, model: config.model },
       });
     case 'generic-openai':
-      return new OpenAICompatible({ provider: 'generic-openai', config: selfHosted });
+      return new OpenAICompatible({
+        provider: 'generic-openai',
+        config: { ...selfHosted, customHeaders: config.customHeaders },
+      });
     case 'litellm':
       return new LiteLLMProvider({ provider: 'litellm', config: selfHosted });
     case 'localai':

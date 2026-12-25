@@ -8,7 +8,7 @@ import { BottomSheetModal } from '@/components/BottomSheetModal';
 import { X, MagnifyingGlass, CaretDown } from 'phosphor-react-native';
 import getLLM from '@/utils/AiProviders';
 import { IAvailableModel } from '@/utils/AiProviders/baseOpenAILikeProvider';
-import { baseUrlCandidates, findProviderDefinition, type ProviderConfig } from '@/utils/llmproviders';
+import { baseUrlCandidates, findProviderDefinition, validateCustomHeaders, type ProviderConfig } from '@/utils/llmproviders';
 import { BEDROCK_REGIONS } from '@/utils/AiProviders/BedrockProvider';
 import debounce from 'lodash/debounce';
 import { useTranslation } from 'react-i18next';
@@ -39,11 +39,13 @@ export default function GenericOpenAiOptions({
   region,
   model,
   account,
+  customHeaders,
   onApiKeyChange,
   onBaseUrlChange,
   onRegionChange,
   onModelChange,
   onAccountChange,
+  onCustomHeadersChange,
 }: {
   provider: string;
   apiKey: string;
@@ -52,11 +54,14 @@ export default function GenericOpenAiOptions({
   model: string;
   /** Signed-in account for OAuth providers (`fields.oauth`). */
   account?: string;
+  /** Optional raw JSON object string of custom HTTP headers (`fields.customHeaders`). */
+  customHeaders?: string;
   onApiKeyChange: (provider: string, settings: ProviderSettings) => Promise<void>;
   onBaseUrlChange: (provider: string, settings: ProviderSettings) => Promise<void>;
   onRegionChange?: (provider: string, settings: ProviderSettings) => Promise<void>;
   onModelChange: (provider: string, settings: ProviderSettings) => Promise<void>;
   onAccountChange?: (provider: string, settings: ProviderSettings) => Promise<void>;
+  onCustomHeadersChange?: (provider: string, settings: ProviderSettings) => Promise<void>;
 }) {
   const { t } = useTranslation();
   const palette = usePalette();
@@ -66,6 +71,7 @@ export default function GenericOpenAiOptions({
   const requiresApiKey = definition?.fields.apiKey === 'required';
   const requiresBaseUrl = definition ? definition.fields.baseUrl : provider !== 'openai';
   const showRegion = !!definition?.fields.region;
+  const showCustomHeaders = !!definition?.fields.customHeaders;
   const isOAuth = !!definition?.fields.oauth;
 
   const insets = useSafeAreaInsets();
@@ -77,6 +83,7 @@ export default function GenericOpenAiOptions({
   const [currentRegion, setCurrentRegion] = useState(region || definition?.defaultConfig.region || '');
   const [currentModel, setCurrentModel] = useState(model || '');
   const [currentAccount, setCurrentAccount] = useState(account || '');
+  const [currentCustomHeaders, setCurrentCustomHeaders] = useState(customHeaders || '');
   const [searchQuery, setSearchQuery] = useState('');
   const [regionQuery, setRegionQuery] = useState('');
   const [availableModels, setAvailableModels] = useState<IAvailableModel[]>([]);
@@ -135,13 +142,14 @@ export default function GenericOpenAiOptions({
    * empty list, which makes the UI fall back to a plain text model input.
    */
   const debouncedFetchModels = useRef(
-    debounce(async ({ baseUrl, apiKey, region, account }: { baseUrl: string, apiKey: string, region: string, account: string }) => {
+    debounce(async (params: { baseUrl: string, apiKey: string, region: string, account: string, customHeaders: string }) => {
       const requestId = ++fetchRequestId.current;
-      const missingBaseUrl = requiresBaseUrl && !baseUrl;
-      const missingApiKey = requiresApiKey && !apiKey;
-      const missingRegion = showRegion && !region;
-      const missingAccount = isOAuth && !account;
-      if (missingBaseUrl || missingApiKey || missingRegion || missingAccount) {
+      const missingBaseUrl = requiresBaseUrl && !params.baseUrl;
+      const missingApiKey = requiresApiKey && !params.apiKey;
+      const missingRegion = showRegion && !params.region;
+      const missingAccount = isOAuth && !params.account;
+      const invalidCustomHeaders = showCustomHeaders && !!validateCustomHeaders(params.customHeaders);
+      if (missingBaseUrl || missingApiKey || missingRegion || missingAccount || invalidCustomHeaders) {
         setAvailableModels([]);
         setHasAttemptedFetch(false);
         setIsFetchingModels(false);
@@ -150,10 +158,15 @@ export default function GenericOpenAiOptions({
 
       setIsFetchingModels(true);
       let models: IAvailableModel[] = [];
-      let resolvedBaseUrl = baseUrl;
-      for (const candidateUrl of baseUrlCandidates(baseUrl, requiresBaseUrl)) {
+      let resolvedBaseUrl = params.baseUrl;
+      for (const candidateUrl of baseUrlCandidates(params.baseUrl, requiresBaseUrl)) {
         try {
-          const llm = getLLM(provider, { baseUrl: candidateUrl, apiKey, region }) as { availableModels: () => Promise<IAvailableModel[]> };
+          const llm = getLLM(provider, {
+            baseUrl: candidateUrl,
+            apiKey: params.apiKey,
+            region: params.region,
+            ...(showCustomHeaders ? { customHeaders: params.customHeaders } : {}),
+          }) as { availableModels: () => Promise<IAvailableModel[]> };
           const result = await llm.availableModels();
           models = Array.isArray(result) ? result.filter((m) => !!m?.id) : [];
         } catch (error) {
@@ -173,7 +186,7 @@ export default function GenericOpenAiOptions({
 
       // The endpoint only answered once we appended /v1 - persist the corrected
       // base URL so chat requests hit the same working path.
-      if (models.length > 0 && resolvedBaseUrl !== baseUrl) {
+      if (models.length > 0 && resolvedBaseUrl !== params.baseUrl) {
         setCurrentBaseUrl(resolvedBaseUrl);
         await onBaseUrlChange?.(provider, { baseUrl: resolvedBaseUrl });
       }
@@ -183,14 +196,26 @@ export default function GenericOpenAiOptions({
       const firstModelId = models[0]?.id;
       if (!currentModelRef.current && firstModelId) {
         setCurrentModel(firstModelId);
-        await onModelChangeRef.current?.(provider, { model: firstModelId, baseUrl: resolvedBaseUrl, apiKey, ...(showRegion ? { region } : {}) });
+        await onModelChangeRef.current?.(provider, {
+          model: firstModelId,
+          baseUrl: resolvedBaseUrl,
+          apiKey: params.apiKey,
+          ...(showRegion ? { region: params.region } : {}),
+          ...(showCustomHeaders ? { customHeaders: params.customHeaders } : {}),
+        });
       }
     }, 500)
   ).current;
 
   useEffect(() => {
-    debouncedFetchModels({ baseUrl: currentBaseUrl, apiKey: currentApiKey, region: currentRegion, account: currentAccount });
-  }, [currentBaseUrl, currentApiKey, currentRegion, currentAccount, debouncedFetchModels]);
+    debouncedFetchModels({
+      baseUrl: currentBaseUrl,
+      apiKey: currentApiKey,
+      region: currentRegion,
+      account: currentAccount,
+      customHeaders: currentCustomHeaders,
+    });
+  }, [currentBaseUrl, currentApiKey, currentRegion, currentAccount, currentCustomHeaders, debouncedFetchModels]);
 
   useEffect(() => {
     return () => {
@@ -201,6 +226,7 @@ export default function GenericOpenAiOptions({
   const hasDiscoveredModels = availableModels.length > 0;
   const showFallbackHint = hasAttemptedFetch && !isFetchingModels && !hasDiscoveredModels;
   const selectedRegion = BEDROCK_REGIONS.find(r => r.code === currentRegion);
+  const customHeadersError = showCustomHeaders ? validateCustomHeaders(currentCustomHeaders) : null;
 
   return (
     <View className="flex flex-col">
@@ -288,6 +314,46 @@ export default function GenericOpenAiOptions({
               </View>
               <CaretDown size={20} color={palette.iconSecondary} />
             </TouchableOpacity>
+          </View>
+        )}
+
+        {showCustomHeaders && (
+          <View className="w-full flex flex-col" style={{ gap: 12 }}>
+            <View className="flex flex-row items-center justify-between">
+              <Text style={{ color: palette.textSecondary }} className="text-lg uppercase">
+                {t('settings.provider_options.custom_headers')}
+              </Text>
+            </View>
+            <TextInput
+              key="customHeaders"
+              autoCapitalize="none"
+              autoCorrect={false}
+              multiline={true}
+              numberOfLines={4}
+              style={{
+                minHeight: 96,
+                maxHeight: Math.max(160, maxInputHeight),
+                backgroundColor: isLight ? '#E2E7EE' : '#000',
+                textAlignVertical: 'top',
+                padding: 16,
+                fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
+                ...(customHeadersError ? { borderWidth: 1, borderColor: isLight ? '#D92D20' : '#f87171' } : {}),
+              }}
+              className="rounded-lg text-white light:text-[#0E0F0F] placeholder:text-white/50 light:placeholder:text-[#9CA3AF] text-left"
+              value={currentCustomHeaders}
+              onChangeText={value => setCurrentCustomHeaders(value)}
+              onBlur={() => onCustomHeadersChange?.(provider, { customHeaders: currentCustomHeaders })}
+              placeholder={t('settings.provider_options.custom_headers_placeholder')}
+            />
+            {customHeadersError ? (
+              <Text className="text-[#f87171] light:text-[#D92D20] text-sm">
+                {customHeadersError}
+              </Text>
+            ) : (
+              <Text style={{ color: palette.textSecondary }} className="text-xs">
+                {t('settings.provider_options.custom_headers_hint')}
+              </Text>
+            )}
           </View>
         )}
 

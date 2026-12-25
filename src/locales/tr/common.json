@@ -225,6 +225,9 @@
       "choose_region": "AWS bölgenizi seçin",
       "search_region": "Bir bölge kodu arayın veya yazın",
       "use_region": "\"{{region}}\" kullan",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "Model Seçimi",
       "select_model": "Bir model seçin",
       "choose_model": "Modelinizi seçin",
@@ -1135,7 +1138,11 @@
       "base_url_required": "Lütfen sağlayıcınızın temel URL numarasını girin.",
       "region_required": "Lütfen Bedrock dağıtımınız için AWS bölgesini seçin.",
       "model_required": "Lütfen kullanmak istediğiniz modeli seçin.",
-      "sign_in_required": "Bu sağlayıcıyı kullanmak için lütfen oturum açın."
+      "sign_in_required": "Bu sağlayıcıyı kullanmak için lütfen oturum açın.",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "Yanıt tamamlanmadan sona erdi. Lütfen tekrar deneyin."

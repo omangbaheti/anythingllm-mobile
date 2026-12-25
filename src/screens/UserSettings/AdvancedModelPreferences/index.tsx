@@ -109,11 +109,13 @@ export default function AdvancedModelPreferences({
             region={llmPreferences.config.region || ''}
             model={llmPreferences.config.model || ''}
             account={llmPreferences.config.account || ''}
+            customHeaders={llmPreferences.config.customHeaders || ''}
             onApiKeyChange={updateProviderSettings}
             onBaseUrlChange={updateProviderSettings}
             onRegionChange={updateProviderSettings}
             onModelChange={updateProviderSettings}
             onAccountChange={updateProviderSettings}
+            onCustomHeadersChange={updateProviderSettings}
           />
         );
       }

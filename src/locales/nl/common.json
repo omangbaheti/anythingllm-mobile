@@ -225,6 +225,9 @@
       "choose_region": "Kies je AWS-regio",
       "search_region": "Zoek of typ een regiecode",
       "use_region": "Gebruik \"{{region}}\"",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "Modelselectie",
       "select_model": "Selecteer een model",
       "choose_model": "Kies je model",
@@ -1135,7 +1138,11 @@
       "base_url_required": "Voer alstublieft de basis-URL van je provider in.",
       "region_required": "Selecteer alstublieft de AWS-regio van je Bedrock-implementatie.",
       "model_required": "Selecteer alstublieft een model om te gebruiken.",
-      "sign_in_required": "Log in om deze provider te gebruiken."
+      "sign_in_required": "Log in om deze provider te gebruiken.",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "Het antwoord stopte voordat het compleet was. Probeer het opnieuw."

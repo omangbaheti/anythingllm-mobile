@@ -225,6 +225,9 @@
       "choose_region": "AWSリージョンを選択",
       "search_region": "リージョンコードを検索または入力",
       "use_region": "\"{{region}}\"を使用",
+      "custom_headers": null,
+      "custom_headers_placeholder": null,
+      "custom_headers_hint": null,
       "model_selection": "モデル選択",
       "select_model": "モデルを選択",
       "choose_model": "モデルを選択",
@@ -1093,7 +1096,11 @@
       "base_url_required": "プロバイダーのベースURLを入力してください。",
       "region_required": "BedrockデプロイメントのAWSリージョンを選択してください。",
       "model_required": "使用するモデルを選択してください。",
-      "sign_in_required": "このプロバイダーを使用するにはサインインしてください。"
+      "sign_in_required": "このプロバイダーを使用するにはサインインしてください。",
+      "custom_headers_invalid_json": null,
+      "custom_headers_not_object": null,
+      "custom_headers_invalid_name": null,
+      "custom_headers_invalid_value": null
     },
     "errors": {
       "stream_interrupted": "応答が完了する前に終了しました。もう一度お試しください。"
